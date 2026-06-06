@@ -7,7 +7,7 @@ const genai = new GoogleGenAI({ apiKey })
 
 export async function generateJson(systemPrompt: string, userMessage: string): Promise<string> {
   const response = await genai.models.generateContent({
-    model: 'gemini-2.0-flash',
+    model: 'gemini-2.5-flash-lite',
     config: {
       systemInstruction: systemPrompt,
       responseMimeType: 'application/json',
