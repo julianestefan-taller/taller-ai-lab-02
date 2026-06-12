@@ -46,10 +46,13 @@ The cache in `src/lib/cache.ts` is a `Map` at module scope. On Vercel serverless
 | `src/lib/analyzer.ts` | System prompt, user message builder, Gemini call, output validation. |
 | `src/lib/cache.ts` | SHA-256 keyed in-memory cache with 1-hour TTL. |
 | `src/app/api/analyze/route.ts` | POST handler — orchestrates validate → cache → analyze → cache → respond. |
-| `src/app/page.tsx` | Client component — multi-file editor, file upload, results display. |
+| `src/app/page.tsx` | Client component — holds file state + handlers; composes the components below. |
+| `src/app/components/` | Presentational components: `FileEditorCard`, `AnalysisResults` (uses `FileMetricsCard` → `MetricRow`, and `IssueCard`), `ErrorBanner`, plus shared `constants.ts` (severity/metric style maps) and `types.ts`. |
 
 ## Testing
 
 Tests use Vitest. The Gemini SDK is mocked at the module level in `src/lib/__tests__/analyzer.test.ts`.
+
+Frontend component tests live in `src/app/components/__tests__/` and use `@testing-library/react` in jsdom (per-file `// @vitest-environment jsdom` docblock; node is the default environment).
 
 Run tests: `npm test`
